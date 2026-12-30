@@ -8,8 +8,8 @@ router = APIRouter()
 
 @router.get("/hospitals/nearby", response_model=list[Hospital])
 async def get_nearby_hospitals(
-    lat: float = Query(...),
-    lng: float = Query(...),
-    radius_m: float = Query(3000, le=10000),
+    lat: float = Query(..., ge=-90, le=90),
+    lng: float = Query(..., ge=-180, le=180),
+    radius_m: float = Query(3000, gt=0, le=10000),
 ):
     return await find_nearby(lat, lng, radius_m)
